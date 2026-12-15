@@ -4,6 +4,11 @@ An interactive coffee quality analytics dashboard exploring the geography, growi
 
 **What makes an exceptional cup of coffee?**
 
+**Live Application:** [Explore BeanAtlas](https://beanatlas.onrender.com)
+
+> Hosted on Render's free tier. The application may take
+> longer to load after a period of inactivity.
+
 ---
 
 ## Project Overview
@@ -79,7 +84,7 @@ The cleaned dataset is stored in a private Amazon S3 bucket and retrieved at app
 | AWS S3 | Cloud dataset storage |
 | AWS IAM | Restricted dataset access |
 | Boto3 | AWS integration |
-| Render | Intended cloud application hosting |
+| Render | Cloud application hosting |
 | GitHub | Version control and documentation |
 
 ## Application Architecture
