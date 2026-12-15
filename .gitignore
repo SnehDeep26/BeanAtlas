@@ -1,0 +1,30 @@
+# AWS credentials and secrets
+.env
+.env.*
+*.env
+!.env.example
+.aws/
+credentials
+*.pem
+*.key
+.streamlit/secrets.toml
+
+# Local dataset - final app will read from S3
+*.csv
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.ipynb_checkpoints/
