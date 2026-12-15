@@ -5,7 +5,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 import boto3
 
-# PAGE CONFIGURATION
+#Page Configuration
 
 st.set_page_config(
     page_title="BeanAtlas | Coffee Quality Analytics",
@@ -13,14 +13,14 @@ st.set_page_config(
     layout="wide"
 )
 
-# COLOR PALETTE
+#Color pallete for App
 
 ESPRESSO = "#30221C"
 CARAMEL = "#C58E50"
 SAGE = "#829477"
 CREAM = "#F5EFE6"
 
-# BEANATLAS CUSTOM STYLING
+#Custom Styling for BEANATLAs
 
 st.markdown("""
 <style>
@@ -350,7 +350,7 @@ hr {
 </style>
 """, unsafe_allow_html=True)
 
-# LOAD DATA
+#Loading the data
 
 @st.cache_data(ttl=3600)
 def load_data():
@@ -365,7 +365,8 @@ def load_data():
 
 df = load_data()
 
-# DASHBOARD INTRODUCTION
+#Dashboard Introduction
+
 st.markdown("""
 <div style="
     background: linear-gradient(110deg, #293D33, #486354);
@@ -394,7 +395,7 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
-# SIDEBAR FILTERS
+#Sidebar Filters
 
 st.sidebar.title("Explore the Data")
 
@@ -443,7 +444,7 @@ score_range = st.sidebar.slider(
     step=0.5
 )
 
-# APPLY FILTERS
+#Apply filters to the dataset
 
 filtered = df.copy()
 
@@ -484,7 +485,7 @@ if filtered.empty:
 
     st.stop()
 
-# KEY PERFORMANCE INDICATORS
+# Key Performance Indicators (KPIs)
 
 col1, col2, col3, col4 = st.columns(4)
 
@@ -517,7 +518,7 @@ col4.metric(
 
 st.divider()
 
-# DASHBOARD TABS
+#Dashboard Tabs
 
 tab1, tab2, tab3 = st.tabs([
     "🌍  Global Origins",
@@ -552,7 +553,7 @@ with tab1:
         .reset_index()
     )
 
-    # INTERACTIVE WORLD MAP AND ORIGIN SPOTLIGHT
+    # Interactive World Map and Origin Spotlight
 
     st.subheader("Coffee Around the World")
 
@@ -576,7 +577,7 @@ with tab1:
 
     selected_metric = metric_options[map_metric]
 
-    # HELPER FUNCTIONS
+    #Helpful functions for data aggregation and formatting
 
     def most_common_method(values):
 
@@ -600,7 +601,7 @@ with tab1:
             else "Not recorded"
         )
 
-    # PREPARE GEOGRAPHICAL DATA
+    #Prepare Geographical Data for Mapping
 
     map_source = filtered[
         filtered["country_of_origin"] != "Unknown"
@@ -641,7 +642,7 @@ with tab1:
         )
     )
 
-    # MAP AND SPOTLIGHT LAYOUT
+    # Map and Spotlight Layout
 
     if map_data.empty:
 
@@ -727,8 +728,7 @@ with tab1:
                 map_data["map_country"] == spotlight
             ].iloc[0]
 
-        # LEFT COLUMN: WORLD MAP
-
+        #Left Column: Interactive World Map
         with map_col:
 
             fig_map = px.choropleth(
@@ -756,7 +756,7 @@ with tab1:
                 projection="natural earth"
             )
 
-            # CUSTOM TOOLTIP
+            #Custom Tooltip for Map Hover
 
             fig_map.update_traces(
                 hovertemplate=(
@@ -780,7 +780,7 @@ with tab1:
                 )
             )
 
-            # HIGHLIGHT SELECTED COUNTRY
+            # Highlighting selected country on the map with a green outline
 
             fig_map.update_traces(
                 marker_line_color=[
@@ -799,7 +799,7 @@ with tab1:
                 ]
             )
 
-            # SINGLE-WORLD MAP STYLING
+            # Single world map.
 
             fig_map.update_geos(
                 scope="world",
@@ -925,7 +925,7 @@ with tab1:
                     )
                 )
 
-            # MAP APPEARANCE
+            #Map Apperance and Layout
 
             fig_map.update_layout(
                 uirevision=(
@@ -1018,12 +1018,9 @@ with tab1:
                 "under the current filters."
             )
 
-        # RIGHT COLUMN: COMPACT ORIGIN SPOTLIGHT
+        # Right Column: Compact Origin Spotlight
 
         with profile_col:
-
-            # The dropdown already exists above.
-            # Do not create another selector here.
 
             st.markdown(f"### {spotlight}")
 
@@ -1070,7 +1067,7 @@ with tab1:
                 f"{profile['leading_method']}"
             )
 
-            # MINI SCORE RANGE VISUALIZATION
+            # Mini score range visualization
 
             st.markdown("**Recorded score range**")
 
@@ -1176,7 +1173,7 @@ with tab1:
                     "comparisons with caution."
                 )
 
-        # DYNAMIC GEOGRAPHICAL INSIGHT
+        # Dynamic Geographical Insight
 
         most_sampled = map_data.loc[
             map_data["samples"].idxmax()
@@ -1208,7 +1205,7 @@ with tab1:
 
     st.divider()
 
-    # ORIGIN RANKING
+    # Origin Ranking
 
     st.subheader("Which Origins Score Highest?")
 
@@ -1389,7 +1386,7 @@ with tab2:
     in assessed coffee quality.
     """)
 
-    # PREPARE ANALYTICAL DATA
+    # Prepare analytical data for altitude analysis
 
     quality_data = filtered.copy()
 
@@ -1411,7 +1408,7 @@ with tab2:
         "Robusta": "#344E41"
     }
 
-    # ALTITUDE ANALYSIS
+    # Altitude analysis section
 
     st.subheader("Does Growing Altitude Matter?")
 
@@ -1454,7 +1451,7 @@ with tab2:
 
             correlation = np.nan
 
-        # ALTITUDE METRICS
+        # Altitude metrics display
 
         a1, a2, a3 = st.columns(3)
 
@@ -1475,7 +1472,7 @@ with tab2:
             f"{altitude_data['altitude_analysis_meters'].median():,.0f} m"
         )
 
-        # SCATTER PLOT CONTROLS
+        # Scatter plot controls
 
         show_trend = st.checkbox(
             "Show linear trend",
@@ -1483,7 +1480,7 @@ with tab2:
             key="altitude_trend"
         )
 
-        # ALTITUDE SCATTER PLOT
+        #PLOT Altitude Scatter Plot
 
         fig_altitude = px.scatter(
             altitude_data,
@@ -1531,7 +1528,7 @@ with tab2:
             )
         )
 
-        # OPTIONAL LINEAR TREND
+        # Optional Linear Trend Line
 
         if (
             show_trend
@@ -1611,7 +1608,7 @@ with tab2:
             }
         )
 
-        # DYNAMIC CORRELATION INSIGHT
+        # Dynamic correlation insight
 
         if pd.notna(correlation):
 
@@ -1677,11 +1674,11 @@ with tab2:
 
     st.divider()
 
-    # PROCESSING AND SPECIES COMPARISON
+    # Processing and species comparison section
 
     method_col, species_col = st.columns(2)
 
-    # PROCESSING METHOD BOX PLOT
+    # Processing method box plot
 
     with method_col:
 
@@ -1866,7 +1863,7 @@ with tab2:
                 "causes higher quality."
             )
 
-    # SPECIES DISTRIBUTION HISTOGRAM
+    # Species distribution histogram
 
     with species_col:
 
@@ -2058,7 +2055,7 @@ with tab2:
 
     st.divider()
 
-    # SCIENCE OF QUALITY TAKEAWAY
+    # Science of Quality Takeaway
 
     st.subheader("Understanding Coffee Quality")
 
@@ -2090,7 +2087,7 @@ with tab3:
     from other assessed samples.
     """)
 
-    # PREPARE SENSORY DATA
+    # Prepare sensory data for analysis
 
     sensory_labels = {
         "aroma": "Aroma",
@@ -2146,7 +2143,7 @@ with tab3:
 
     else:
 
-        # SENSORY OVERVIEW METRICS
+        # Sensory overview metrics
 
         sensory_means = sensory_data[
             sensory_columns
@@ -2177,7 +2174,7 @@ with tab3:
 
         st.divider()
 
-        # SENSORY FINGERPRINT
+        # Sensory Fingerprint
 
         st.subheader("The Sensory Fingerprint")
 
@@ -2222,7 +2219,7 @@ with tab3:
 
         else:
 
-            # ORIGIN SELECTION
+            # Origin Selection
 
             compare_col1, compare_col2 = st.columns(2)
 
@@ -2270,7 +2267,7 @@ with tab3:
 
             profile_b = data_b[sensory_columns].mean()
 
-            # RADAR CHART AND COMPARISON PANEL
+            # Radar chart and comparison panel
 
             radar_col, comparison_col = st.columns([1.5, 1])
 
@@ -2391,7 +2388,7 @@ with tab3:
                     }
                 )
 
-            # DETAILED COMPARISON
+            # Detailed comparison panel
 
             with comparison_col:
 
@@ -2475,7 +2472,7 @@ with tab3:
 
         st.divider()
 
-        # SENSORY CORRELATION HEATMAP
+        # Sensory Correlation Heatmap
 
         st.subheader("How Do Sensory Attributes Relate?")
 
@@ -2509,8 +2506,7 @@ with tab3:
 
         else:
 
-            # Calculate the selected correlation method
-            # without requiring additional libraries.
+            # Calculate the selected correlation method without requiring additional libraries.
 
             correlation_input = sensory_data[
                 varying_columns
@@ -2612,7 +2608,7 @@ with tab3:
                     }
                 )
 
-            # CORRELATION INSIGHTS
+            # Correlation insights and strongest pair identification
 
             with insight_col:
 
@@ -2689,7 +2685,7 @@ with tab3:
 
         st.divider()
 
-        # HIGHER-SCORING COFFEE COMPARISON
+        # Higher Scoring Coffee Comparison
 
         st.subheader("What Defines an Exceptional Cup?")
 
