@@ -134,6 +134,10 @@ python -m streamlit run app.py
 - Sensory attributes contribute to total cup scores.
 - Observed statistical associations do not establish causation.
 
+## AI Acknowledgement
+
+OpenAI's ChatGPT(6.2) was used to assist with coding assistance, debugging, CSS styling,and troubleshooting in deployment. All AI-assisted outputs were reviewed and tested by the author, who takes responsibility for the final implementation and analysis.
+
 ## Author
 
 **Snehdeep Kaur**
